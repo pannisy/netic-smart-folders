@@ -1,0 +1,481 @@
+/* Brand layer, loaded last.
+   Aligned to netic.ai: serif display over Inter text, deep forest chrome,
+   warm paper. Netic ships Sanomat; Instrument Serif is the closest free stand-in. */
+
+:root{
+  --paper:#fffefb;
+  --canvas:#faf8f4;
+  --ink:#082513;
+  --muted:#5e6b62;
+  --line:#e3e7e1;
+  --forest:#1f7040;
+  --forest-2:#185c34;
+  --accent:#4f8a65;
+  --accent-soft:#e7f1e9;
+  --control-font-size:14px;
+  --display:Georgia,"Times New Roman",serif;
+  --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(8,37,19,.04),0 8px 24px rgba(8,37,19,.05);
+}
+
+body,.product-page{
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:var(--text);
+  font-size:15px;
+  line-height:1.5;
+  letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---- chrome ---- */
+.product-topbar{background:var(--paper);border-bottom:1px solid var(--line);height:60px;padding:0 22px}
+.product-brand{font-family:var(--display);font-size:29px;font-weight:400;letter-spacing:-.015em;line-height:1;color:var(--ink)}
+.top-actions button{color:var(--muted);font-size:17px;cursor:pointer}
+.user-avatar{background:var(--accent-soft);color:var(--forest);font-size:12px;font-weight:600}
+
+.product-sidebar{background:#f3f2ee;padding:18px 12px;border-right:1px solid #e1dfd9;color:var(--ink)}
+.product-sidebar .account{border-bottom-color:#deddd7}
+.product-sidebar .account-avatar{background:#dedfd9;color:#3f4a43}
+.product-sidebar .account strong{font-size:14px;letter-spacing:-.01em}
+.product-sidebar .account small{color:#6b7d70;font-size:12px}
+.product-sidebar nav p{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:500;color:#8a8e89;margin:18px 0 6px;padding-left:10px}
+.product-sidebar nav a{font-size:14px;border-radius:8px;color:#4e5651}
+.product-sidebar nav a:hover{background:#e9e8e3;color:var(--ink)}
+.product-sidebar nav a.active{background:#dfe9e1;color:#174a2b;font-weight:500}
+.product-sidebar nav a.new-folder-action{background:transparent;color:var(--forest);font-weight:500}
+.product-sidebar nav a.new-folder-action:hover{background:var(--accent-soft);color:var(--forest)}
+.product-sidebar nav a.new-folder-action em{color:var(--forest)}
+.product-sidebar nav a em{font-size:12px;color:#858c87;font-style:normal}
+
+/* ---- type scale: one real display step, small-caps section labels ---- */
+.flow-heading h1{font-family:var(--display);font-weight:400;font-size:42px;line-height:1.04;letter-spacing:-.012em;margin:0;color:var(--ink)}
+.flow-heading p{font-size:16px;color:var(--muted);margin:9px 0 0;letter-spacing:0}
+.flow-heading{margin-bottom:28px}
+body.v-unified #chooseStep>.flow-heading{width:min(760px,100%);margin-inline:auto}
+
+/* The display serif carries the page titles; section titles inside a card are the
+   body face, bolded — the same label treatment as the fields they sit above, one step
+   up in size, so a card reads as one system instead of two. */
+.section-copy h2,.conditions-title h2,.exceptions h2,.builder-head h2,.preview-head h2{
+  font-family:var(--text);font-size:15px;font-weight:600;text-transform:none;
+  letter-spacing:-.005em;color:var(--ink);margin:0;
+}
+.section-copy p{font-size:13px;color:var(--muted);margin:6px 0 0}
+body.v-unified .section-copy h2{display:flex;align-items:center;gap:9px}
+body.v-unified .section-copy h2 i{font-size:20px;line-height:1;color:var(--ink)}
+
+.preview-head p{font-size:12.5px;color:var(--muted)}
+.inbox-list header h1{font-family:var(--text);font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.02em}
+
+/* ---- surfaces ---- */
+.choose-card,.conditions-card,.live-preview,.inbox-list,.thread-detail{
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+}
+.folder-options button,.own-options button{
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;transition:border-color .15s,background .15s;
+}
+.folder-options button:hover,.own-options button:hover{border-color:#c3d2c7;background:#fcfbf7}
+.folder-options button.selected,.own-options button.selected{border-color:var(--accent);background:var(--accent-soft)}
+.folder-options strong,.own-options strong{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.folder-options small,.own-options small{font-size:13px;color:var(--muted);line-height:1.4}
+.option-icon{background:var(--accent-soft);color:var(--forest);border-radius:8px}
+body.v-unified .folder-options button{grid-template-columns:20px 1fr auto;column-gap:13px}
+body.v-unified .folder-options .option-icon{width:20px;height:20px;background:transparent;border-radius:0;color:var(--ink);font-size:20px}
+body.v-unified .folder-options button>span:nth-child(2){display:grid}
+body.v-unified .own-options{margin:28px -24px 0;padding:24px 24px 0;border-top:1px solid var(--line)}
+body.v-unified .own-options button{gap:13px}
+
+/* ---- controls ---- */
+button.primary{
+  background:var(--forest);color:#fffefb;border:0;border-radius:999px;
+  font-family:var(--text);font-size:13.5px;font-weight:500;letter-spacing:-.005em;padding:10px 20px;cursor:pointer;
+}
+button.primary:hover{background:var(--forest-2)}
+button.primary:disabled{background:#d7ddd8;color:#8e9a92}
+button.secondary,.editor-actions .secondary{
+  background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);
+  font-size:13.5px;padding:10px 18px;cursor:pointer;
+}
+button.secondary:hover{border-color:#c3d2c7;background:#fcfbf7}
+input,textarea,select{font-family:var(--text);font-size:14px;color:var(--ink)}
+#description,#intentCondition{font-size:15px;line-height:1.5}
+label{font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+
+/* ---- intent + clarifications ---- */
+.intent-condition{background:var(--accent-soft);border:1px solid #cfe2d5;border-radius:10px}
+.intent-condition>div span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.085em;color:var(--forest)}
+.intent-condition small{font-size:12px;color:#4d6a57}
+.ambiguity{background:#fbfaf6;border:1px solid var(--line);border-radius:10px}
+.ambiguity [data-q]{border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.ambiguity [data-q].selected{background:var(--forest);color:#fffefb;border-color:var(--forest)}
+
+/* ---- preview ---- */
+.bucket-tabs button{border-radius:8px;font-size:12.5px;color:var(--muted);background:transparent;border:0;cursor:pointer;padding:7px 6px}
+.bucket-tabs button.active{background:var(--accent-soft);color:var(--forest);font-weight:600}
+.preview-person strong{font-size:14px;letter-spacing:-.01em}
+.preview-person p{font-size:13px;color:var(--muted);line-height:1.45}
+.preview-person em{font-size:10.5px;font-style:normal;text-transform:uppercase;letter-spacing:.07em;border-radius:999px;padding:3px 8px;background:#f0efe8;color:var(--muted)}
+.preview-footer{border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+/* the correction banner belongs beside the thing it changed */
+.live-preview .learned-banner{margin:0;border-radius:0;border-left:0;border-right:0;border-top:0;font-size:12.5px}
+
+/* ---- published folder ---- */
+.published-note{background:var(--accent-soft);border:1px solid #cfe2d5;border-radius:9px;font-size:12.5px;color:#23563a}
+.thread strong{font-size:14px;letter-spacing:-.01em}
+.thread p{font-size:13px;color:var(--muted)}
+.why,.match-explanation{background:var(--accent-soft);border:1px solid #cfe2d5;border-radius:10px}
+.why strong,.match-explanation strong{font-size:11px;text-transform:none;letter-spacing:0;color:var(--forest)}
+.why p,.match-explanation p{font-size:14px;color:var(--ink);margin:5px 0 0}
+
+/* ---- variant B: starters + teach-by-example ---- */
+
+
+
+
+
+.starters-box{margin-top:18px;display:flex;flex-direction:column}
+.starters-box[hidden]{display:none!important}
+.starters-help{font-size:13px;color:var(--muted);margin:5px 0 12px}
+.starter-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.starter-chip{display:grid;grid-template-columns:18px 1fr 14px;align-items:center;gap:8px;text-align:left;
+  padding:11px 12px;border:1px solid var(--line);background:var(--paper);border-radius:10px;cursor:pointer;
+  font-family:var(--text);font-size:13.5px;color:var(--ink);transition:border-color .15s,background .15s}
+.starter-chip:hover{border-color:#c3d2c7;background:#fcfbf7}
+.starter-chip i:first-child{font-size:15px;color:var(--muted)}
+.starter-chip .tick{opacity:0;font-size:13px;color:var(--accent)}
+.starter-chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.starter-chip.on i:first-child{color:var(--forest)}
+.starter-chip.on .tick{opacity:1}
+
+.composed{margin-top:16px;background:var(--accent-soft);border:1px solid #cfe2d5;border-radius:10px;padding:13px 14px}
+.starters-box.has-value .composed{margin:4px 0 16px;padding:16px}.starters-box.has-value .composed small:first-child:before{content:"Netic understands this as · ";font-weight:400}.starters-box.has-value .starter-chips{margin-top:2px}
+.composed small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.085em;color:var(--forest);margin-bottom:7px}
+.composed textarea{width:100%;min-height:48px;max-height:110px;border:0;background:transparent;resize:vertical;font-size:15.5px;line-height:1.45;color:var(--ink);outline:0;font-family:var(--text)}
+.composed textarea::placeholder{color:#8ea396}
+.composed-help{display:flex;align-items:center;gap:5px;font-size:12px;color:#4d6a57;margin-top:4px}
+
+.teach-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px;max-width:900px;margin:0 auto}
+.teach-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px}
+.teach-meta{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}
+.teach-meta strong{font-size:14.5px}
+.teach-meta p{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.teach-card blockquote{font-family:var(--text);font-size:18px;font-weight:400;line-height:1.5;letter-spacing:-.008em;
+  margin:18px 0;padding-left:16px;border-left:2px solid #cfe2d5;color:var(--ink)}
+.teach-reasons{font-size:12.5px;color:var(--muted);background:#fbfaf6;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.teach-reasons em{font-style:normal;color:var(--forest);font-weight:500}
+.teach-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.teach-actions button{font-family:var(--text);font-size:13.5px;padding:10px 18px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
+.teach-actions button:hover{border-color:#c3d2c7;background:#fcfbf7}
+.teach-actions button.primary{background:var(--forest);border-color:var(--forest);color:#fffefb}
+.teach-actions button small{font-size:10px;color:var(--muted);margin-left:2px}.teach-actions button.primary small{color:rgba(255,255,255,.7)}
+
+.teach-side{display:flex;flex-direction:column;gap:14px}
+.teach-progress{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+.teach-progress .dots{display:flex;gap:5px;margin-bottom:8px}
+.teach-progress .dots span{height:4px;flex:1;border-radius:2px;background:#e6e9e4}
+.teach-progress .dots span.done{background:var(--accent)}
+.teach-progress .dots span.now{background:var(--forest)}
+.teach-progress small{font-size:11.5px;color:var(--muted)}
+.teach-stats{background:var(--accent-soft);border:1px solid #cfe2d5;border-radius:10px;padding:14px}
+.teach-stats strong{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--forest)}
+.teach-stats span{display:block;font-size:12px;color:#3d6049;margin-top:5px;line-height:1.35}
+.teach-stats small{display:block;font-size:11.5px;color:#4d6a57;margin-top:9px;padding-top:9px;border-top:1px solid #cfe2d5}
+.count-change{min-height:18px;margin-top:8px;font-size:12px;font-weight:600;color:var(--forest)}
+
+.taught-note{display:flex;gap:9px;align-items:flex-start;background:#fbfaf6;border:1px solid var(--line);
+  border-radius:9px;padding:11px 13px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.taught-note strong{color:var(--ink);font-weight:600}
+.taught-note[hidden]{display:none}
+
+.modal-kicker{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.085em;color:var(--muted);margin-bottom:5px}.refine-card h2{font-family:var(--text);font-size:22px;font-weight:500;letter-spacing:-.02em;margin:0}.refine-card>p{font-size:14px;color:var(--muted);margin:7px 0 18px}.reason-options{display:grid;gap:8px;margin-bottom:18px}.reason-options button{display:flex;justify-content:space-between;gap:20px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px 14px;cursor:pointer;font-family:var(--text);color:var(--ink)}.reason-options button:hover{border-color:var(--accent);background:var(--accent-soft)}.reason-options button span{font-weight:500}.reason-options button small{color:var(--muted)}.modal-cancel{float:right}
+
+@media(max-width:1000px){.starter-chips{grid-template-columns:repeat(2,1fr)}.teach-layout{grid-template-columns:1fr}}
+
+/* ---- variant C: two-screen, everything with a consequence on screen 2 ---- */
+body.v-unified .choose-card .composed{display:none}
+
+.intent-condition.interpreted{background:var(--accent-soft);border-color:#cfe2d5}
+.intent-condition.interpreted #intentCondition{font-size:16px;line-height:1.45;font-family:var(--text)}
+.define-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid #cfe2d5}
+.define-chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--text);font-size:12px;
+  padding:6px 10px;border-radius:999px;border:1px solid #cfe2d5;background:var(--paper);color:var(--muted);cursor:pointer}
+.define-chip i{font-size:13px}
+.define-chip:hover{border-color:#aecbb8}
+.define-chip.on{background:var(--accent-soft);border-color:#b9d1c0;color:var(--forest)}
+.define-chip.on i{color:var(--forest)}
+
+
+.preview-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+
+/* ---- merged builder: one door, two named sections ---- */
+body.v-unified .own-options{grid-template-columns:1fr}
+body.v-unified .own-options [data-mode="manual"]{display:none}
+body.v-unified .starters-box{display:none}
+
+.builder-section{margin:16px -22px 0;padding:16px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.builder-head{margin-bottom:11px}
+.builder-head p,.builder-sub{font-size:12.5px;color:var(--muted);margin:5px 0 12px;line-height:1.45}
+.signal-label{display:block;font-size:12.5px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);margin-bottom:9px}
+.builder-sub{margin:5px 0 10px}
+.builder-section .define-chips{border-top:0;padding-top:0;margin-top:0;margin-bottom:12px}
+.builder-section .intent-condition{margin:0}
+#intentCondition::placeholder{color:#93a79a}
+
+body.v-unified #conditionList:empty{display:none}
+.filter-origin-note{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;
+  color:var(--muted);font-size:12.5px;line-height:1.4}
+.filter-origin-note[hidden]{display:none}.filter-origin-note span{display:flex;align-items:center;gap:6px}
+.filter-origin-note i{color:#789283}
+/* same idiom as Add condition: a fill, not a link underline */
+.filter-origin-note button{border:0;background:transparent;color:var(--forest);
+  font:500 12.5px var(--text);padding:3px 8px;margin-right:-8px;border-radius:6px;cursor:pointer;
+  transition:background .12s}
+.filter-origin-note button:hover{background:#e8efe9}
+.filter-origin-note button:active{background:#dde8e0}
+body.v-unified .ambiguity{margin-top:20px;padding-top:0}
+.clarify-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 13px;border:1px solid #d8e2da;background:#f7faf8;border-radius:10px;color:var(--forest);font-family:var(--text);cursor:pointer}.clarify-toggle[hidden]{display:none}.clarify-toggle span{display:flex;align-items:center;gap:6px;font-size:13px}.clarify-toggle strong{font-weight:600}.clarify-toggle:hover{border-color:#b9d0c0;background:var(--accent-soft)}
+.preview-zero{text-align:center;padding:54px 24px;color:#a3aaa5}.preview-zero i{font-size:26px;color:#b5bbb7}.preview-zero strong{display:block;color:#939b96;font-size:14px;font-weight:500;margin:10px auto 4px;max-width:360px}.preview-zero p{font-size:12.5px;max-width:280px;margin:0 auto;line-height:1.45;color:#aeb4b0}body.v-unified .preview-head{gap:10px;flex-wrap:wrap}
+body.v-unified #runTest[hidden]{display:none}
+
+/* ---- corrections written into the description ---- */
+.except-list{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;
+  padding:11px 13px;background:#fdf4e3;border:1px solid #efdfc0;border-radius:10px}
+.except-list[hidden]{display:none}
+.except-list>small{font-size:10.5px;text-transform:none;letter-spacing:0;font-size:12px;color:#8a6420;width:100%}
+.except-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#6b4a12;
+  background:var(--paper);border:1px solid #e8d4ac;border-radius:999px;padding:5px 7px 5px 11px}
+.except-chip button{border:0;background:transparent;color:#a07c33;cursor:pointer;display:flex;
+  align-items:center;font-size:12px;padding:2px;border-radius:50%}
+.except-chip button:hover{background:#f3e3c4;color:#6b4a12}
+.modal-card.refine-card .reason-options button{display:grid;text-align:left;gap:2px;width:100%;
+  padding:11px 13px;border:1px solid var(--line);background:var(--paper);border-radius:10px;cursor:pointer;
+  font-family:var(--text);margin-bottom:7px}
+.modal-card.refine-card .reason-options button:hover{border-color:#c3d2c7;background:#fcfbf7}
+.modal-card.refine-card .reason-options span{font-size:13.5px;color:var(--ink);font-weight:500}
+.modal-card.refine-card .reason-options small{font-size:12px;color:var(--muted)}
+.modal-kicker{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.085em;color:var(--muted)}
+
+
+/* ---- one input, two kinds of logic ----
+   The box is the primary control, so it comes first and gets the weight. The
+   suggestions sit under it as vocabulary, grouped by what they become, and the
+   read-out underneath shows the split the moment it happens. */
+body.v-unified .conditions-card{padding:16px 22px}
+body.v-unified .conditions-card>label{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.005em;margin:0 0 9px}
+body.v-unified .conditions-card>input{height:42px;padding:10px 12px;border-color:#c9d1cc;box-shadow:none;margin-bottom:0;outline:none;font-size:var(--control-font-size)}
+body.v-unified .conditions-card>input:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,112,64,.09)}
+body.v-unified .conditions-title{padding-top:16px}
+body.v-unified .intent-condition.interpreted #intentCondition{min-height:86px;font-size:var(--control-font-size);line-height:1.5;padding:11px 12px;margin:0;background:#fff;border:1px solid #c9d1cc;border-radius:10px;resize:vertical;outline:none}
+body.v-unified .builder-section .intent-condition{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+body.v-unified .builder-section .intent-condition:focus-within{border-color:transparent;box-shadow:none}
+body.v-unified #intentCondition:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,112,64,.09)}
+body.v-unified .builder-section .signal-label{margin-top:16px;font-weight:500;text-transform:none;letter-spacing:0;font-size:12px}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+
+.define-chip.echo{opacity:1;border-style:solid;border-color:#cbe0d2;background:#eef5f0;color:#43634e;cursor:default}
+.define-chip.echo i{color:#4d7058}
+.builder-section .signal-label{margin-top:15px}
+.undo-drop{margin-left:7px;border:0;background:transparent;padding:0;font:inherit;font-weight:600;
+  color:var(--forest);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.undo-drop:hover{opacity:.72}
+.exceptions{margin:16px -22px -16px!important;padding:16px 22px!important;border-top:1px solid var(--line)}
+.exceptions-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exceptions-head>button,.conditions-title>button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--forest);font:500 13px var(--text);padding:4px 9px;margin-right:-9px;border-radius:7px;cursor:pointer;transition:background .12s}
+/* These open a row; they do not navigate, so a fill reads truer than a link underline.
+   It also dodges an artefact of the icon: text-decoration on a flex box underlines the
+   plus and the words as two separate runs, with the gap between them left unpainted. */
+.exceptions-head>button:hover,.conditions-title>button:hover{background:#e8efe9}
+.exceptions-head>button:active,.conditions-title>button:active{background:#dde8e0}
+.exception-list{display:grid;gap:7px;margin-top:10px}
+.exception-list:empty{display:none}
+.exception-rule{display:grid;grid-template-columns:138px minmax(0,1fr) 20px;gap:8px;width:100%}
+.condition-list{width:100%}
+.condition-row{grid-template-columns:minmax(0,1.2fr) minmax(90px,.7fr) minmax(0,1fr) 20px;width:100%;gap:8px}
+.condition-row>.remove,.exception-rule .remove-exception{width:20px;padding:0;justify-self:end;display:grid;place-items:center}
+.condition-row select,.condition-row input,.exception-rule select,.exception-rule input{font-family:var(--text);font-size:var(--control-font-size)}
+.exception-rule select,.exception-rule input{min-width:0;height:38px;border:1px solid #d5dcd7;border-radius:8px;background:#fff;padding:8px 10px}
+.exception-rule select{appearance:none;padding-right:26px}
+.exception-rule .remove-exception{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;border-radius:8px}
+.exception-rule .remove-exception:hover{background:#f1f2ef;color:var(--ink)}
+.preview-person em.soft{background:#fbf3e3;color:#8a6a24}
+
+/* ---- simplified two-state preview ---- */
+body.v-unified .bucket-tabs{grid-template-columns:1fr 1fr!important;gap:4px;padding:6px;background:#f4f5f2;border:0}
+body.v-unified .bucket-tabs button{padding:8px 10px;border-radius:8px;font-size:13px}
+body.v-unified .bucket-tabs button.active{background:var(--paper);box-shadow:0 1px 3px rgba(8,37,19,.08)}
+body.v-unified .bucket-tabs button span{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;margin-left:3px;padding:0 6px;border-radius:999px;background:var(--paper);color:var(--muted)}
+body.v-unified .bucket-tabs button.active span{background:var(--accent-soft);color:var(--forest)}
+.simple-preview{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;gap:10px!important;padding:0!important;border:0;background:transparent}
+.simple-preview+.simple-preview{border-top:1px solid #e4e8e5}
+.simple-open{display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;gap:10px!important;padding:14px 8px 14px 16px!important;align-items:start;background:transparent!important}
+.simple-copy{min-width:0;display:block}.simple-name{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-height:20px}.simple-name strong{font-size:14px;line-height:1.25}.simple-meta{display:inline-flex;align-items:baseline;gap:4px;font-size:11.5px;line-height:1.25;color:var(--muted)}.simple-meta i{font-style:normal;color:#a0a7a2}.review-pill{align-self:center;display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#f7edd7;color:#7a5b1c;font-size:10.5px;font-weight:500;line-height:1.2}.simple-copy p{display:block!important;font-size:13px!important;line-height:1.45!important;margin:4px 0 5px!important;overflow:visible!important;-webkit-line-clamp:unset!important}.simple-reason{display:block;font-size:11.5px;line-height:1.4;color:#617067;white-space:normal;overflow:visible;text-overflow:clip}.simple-correction{border:1px solid #d8ddd9;background:var(--paper);color:#4f5b54;border-radius:999px;font-family:var(--text);font-size:12px;font-weight:500;padding:6px 11px;white-space:nowrap;cursor:pointer;margin-right:12px}.simple-correction:hover{border-color:#b9c8bd;background:#f6f8f5}.simple-correction.add-to-folder{color:var(--forest);border-color:#bfd4c5;background:#f4f8f5}
+.publish-confirmation{background:#edf5ef!important;color:#285f3b!important;border-color:#d4e5d8!important}
+body.v-unified .ambiguity,body.v-unified #clarifyToggle{display:none!important}
+@media(max-width:600px){body.v-unified .bucket-tabs{grid-template-columns:1fr 1fr!important}.simple-preview{grid-template-columns:1fr!important}.simple-correction{justify-self:start;margin:0 0 12px 60px}.simple-meta{width:100%;margin-top:1px}}
+
+/* Screen two is the workspace; the editor and preview already explain the task. */
+body.v-unified #defineStep>.flow-heading{display:none}
+body.v-unified #defineStep>#backToChoose{margin:0 0 10px 2px;padding:7px 12px;display:inline-flex;align-items:center;gap:7px;border:1px solid #dcdedb;border-radius:999px;background:transparent;font:500 13px var(--text);color:#4f5752;cursor:pointer}
+body.v-unified #defineStep>#backToChoose:hover{background:#e9ebe7;border-color:#d2d6d1;color:var(--ink)}
+body.v-unified #defineStep>#backToChoose i{font-size:15px}
+body.v-unified #backBottom{display:none}
+body.v-unified .exception-row>button{border-radius:999px;padding:7px 13px;color:var(--ink);font-family:var(--text)}
+body.v-unified .flow-main{max-width:none}
+body.v-unified .flow-main:has(#defineStep.active){padding:22px 24px 48px}
+
+/* The local product shell carries the identity; the extra global header is redundant. */
+body.v-unified .product-topbar{display:none}
+body.v-unified .product-shell{min-height:100vh}
+body.v-unified .inbox-main{min-height:100vh;grid-template-columns:minmax(340px,420px) minmax(0,1fr)}
+body.v-unified .inbox-list,body.v-unified .thread-detail{background:var(--paper)}
+body.v-unified .thread{background:transparent}
+body.v-unified .thread.active{background:var(--accent-soft)}
+body.v-unified .detail-actions button{border-radius:999px;font-family:var(--text);font-size:13px;padding:8px 14px}
+body.v-unified .live-folder-main{display:block;min-width:0;padding:24px;background:var(--canvas)}
+body.v-unified .live-folder-list{width:100%;max-width:1120px;min-height:calc(100vh - 48px);margin:0 auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+body.v-unified .live-folder-list>header{align-items:center;border-bottom:0;padding:18px 20px}
+body.v-unified .live-folder-list>header button{border-radius:999px;padding:8px 13px;font-family:var(--text)}
+body.v-unified .live-folder-list .published-note{margin:0 16px 14px;padding:11px 13px;border:1px solid #d4e5d8;border-radius:10px;background:#edf5ef;align-items:flex-start}
+body.v-unified .live-folder-list .published-note>i{width:19px;height:19px;display:grid;place-items:center;flex:0 0 auto;font-size:17px;line-height:1}
+body.v-unified .live-folder-list .published-note>div{min-width:0}
+body.v-unified .live-folder-list .published-note strong{display:block;font-size:13px;line-height:1.35}
+body.v-unified .live-folder-list .published-note p{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:#3c5c47}
+body.v-unified .live-folder-list #threadList{border-top:1px solid var(--line)}
+body.v-unified .live-folder-list .simple-preview:first-child{border-top:0}
+body.v-unified .live-folder-list .simple-open{padding-left:20px!important}
+body.v-unified .live-refine-results:empty{display:none}
+body.v-unified .live-refine-results .refine-toast{max-width:none;margin:0 16px 14px}
+
+/* Keep the action visible and let long result sets scroll inside the preview. */
+body.v-unified .preview-head{align-items:center;padding:16px}
+body.v-unified .preview-head>div{min-width:0}
+body.v-unified .preview-publish{margin-left:auto;flex:0 0 auto}
+body.v-unified .definition-layout.with-preview{grid-template-columns:minmax(320px,.85fr) minmax(360px,1.15fr);align-items:stretch;width:100%}
+body.v-unified .live-preview{display:flex;flex-direction:column;height:auto;min-width:0;min-height:0;align-self:stretch;contain:size}
+body.v-unified #previewList{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+body.v-unified .preview-zero,body.v-unified #previewList>.empty-state{height:100%;min-height:240px;display:grid;place-content:center}
+body.v-unified .preview-footer{display:none}
+@media(max-width:760px){body.v-unified .definition-layout.with-preview{grid-template-columns:1fr}body.v-unified .live-preview{position:static}}
+@media(max-width:600px){body.v-unified .conditions-card{padding-inline:17px}.builder-section{margin-inline:-17px;padding-inline:17px}.exceptions{margin-inline:-17px!important;padding-inline:17px!important}}
+@media(max-width:600px){body.v-unified .own-options{margin-inline:-17px;padding-inline:17px}}
+
+/* The icon sits on the first line of the message, not floating against two lines. */
+.learned-banner,.refine-toast{align-items:flex-start}
+/* The glyph's own line box is 16px x 1.35 = 21.6px against the title's 17.5px, so
+   flex-start left it sitting 3px low. Box it to the title's line and centre it. */
+.learned-banner>i,.refine-toast>i{font-size:16px;line-height:1;height:17.5px;width:17.5px;
+  display:grid;place-items:center;flex:0 0 auto;margin-top:0}
+.banner-copy{min-width:0;flex:1 1 auto}
+.banner-copy strong{display:block;font-size:13px;font-weight:600;line-height:1.35}
+.banner-copy p{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:#3c5c47}
+.banner-undo{flex:0 0 auto;align-self:center;border:1px solid #bcd7c4;background:#fff;color:#214f31;
+  font:500 12px var(--text);padding:5px 12px;border-radius:999px;cursor:pointer}
+.banner-undo:hover{background:#f2f8f4;border-color:#9dc4a9}
+
+/* Corrections are grouped by the signal they are about, each with its cost. */
+.refine-quote{font-family:var(--display);font-size:17px;line-height:1.35;margin:0 0 18px;
+  padding-left:13px;border-left:2px solid #cfe2d5;color:var(--ink)}
+.refine-group{margin-bottom:14px}
+.refine-group>small{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.refine-group>small strong{color:var(--ink);font-weight:600}
+.refine-none{font-size:13px;color:var(--muted);margin:0 0 14px}
+
+/* A circled initial is an identifier, not emphasis — the weight it inherited read
+   as shouting. line-height:1 is what actually centres the glyph: place-items
+   centres the line box, and a 1.45 line box hangs the cap height low. */
+.avatar,.account-avatar,.user-avatar,.result-avatar{font-weight:500;line-height:1}
+.product-sidebar .account-avatar{font-size:13px}
+
+/* Icons sit on the text baseline band and are sized to the 14px label, so they
+   read as part of the row instead of floating above it. */
+.product-sidebar nav a{align-items:center;gap:10px}
+.product-sidebar nav a>i{font-size:18px;width:18px;flex:0 0 auto;display:grid;place-items:center;line-height:1}
+/* the plus glyph fills its em box, so it reads larger than the outlined icons at the same size */
+.product-sidebar nav a>i.ph-plus{font-size:15px}
+
+/* ---- the correction dialog, in the same voice as the page ----
+   It had its own type scale (a 22px sans heading, a serif pull-quote) and a floated
+   Cancel. Here it borrows what the builder already uses: the serif display title of
+   "Create a smart folder", the quote set as plain text in a canvas panel the way the
+   transcript panel is, and option rows that match the suggestion cards. */
+.conversation-modal{background:rgba(8,37,19,.32);backdrop-filter:blur(2px)}
+.modal-card.refine-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  width:min(520px,100%);padding:26px 26px 18px;box-shadow:0 24px 70px rgba(8,37,19,.2)}
+/* The dialog is a working control, not a page title, so it takes the bold body face
+   the in-card headings use rather than the serif reserved for page titles. */
+.modal-card.refine-card h2{font-family:var(--text);font-size:17px;font-weight:600;
+  line-height:1.35;letter-spacing:-.01em;color:var(--ink);margin:0 34px 14px 0}
+.refine-card .modal-close{right:18px;top:18px;display:grid;place-items:center;width:28px;height:28px;
+  border-radius:50%;color:var(--muted);cursor:pointer}
+.refine-card .modal-close:hover{background:#eef1ec;color:var(--ink)}
+
+/* the conversation's own words, quoted the way the transcript panel quotes them */
+.refine-card .refine-quote{font-family:var(--text);font-size:13.5px;line-height:1.5;color:#3f4a43;
+  background:var(--canvas);border:1px solid var(--line);border-radius:10px;
+  padding:13px 15px;margin:0 0 20px}
+
+.refine-card .refine-group{margin-bottom:16px}
+.refine-card .refine-group>small{display:block;font-size:12.5px;line-height:1.45;color:var(--muted);margin-bottom:8px}
+.refine-card .refine-group>small strong{color:var(--forest);font-weight:600}
+.refine-card .refine-none{font-size:13px;color:var(--muted);margin:0 0 16px}
+
+.modal-card.refine-card .reason-options{display:grid;gap:8px;margin:0}
+.modal-card.refine-card .reason-options button{margin:0;padding:12px 14px;border-radius:10px;
+  gap:3px;transition:border-color .12s,background .12s}
+.modal-card.refine-card .reason-options span{font-size:14px;font-weight:500}
+.modal-card.refine-card .reason-options small{font-size:12.5px;line-height:1.4}
+.modal-card.refine-card .reason-options button:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+.refine-foot{display:flex;justify-content:flex-end;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.refine-foot .modal-cancel{float:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);
+  border-radius:9px;padding:8px 15px;font:500 13px var(--text);cursor:pointer}
+.refine-foot .modal-cancel:hover{background:#f2f5f1;color:var(--ink)}
+
+/* Even rhythm: the gap between the two signal options and the third was the group's
+   own margin, so the last option sat twice as far down as the first two were apart. */
+.refine-card .refine-group{margin-bottom:8px}
+.refine-card .refine-caption{display:block;font-size:12.5px;line-height:1.45;color:var(--muted);margin-bottom:8px}
+.refine-card .refine-caption strong{color:var(--forest);font-weight:600}
+
+/* Selecting is free; Remove is the commitment. The chosen row has to stay legible
+   as chosen after the pointer leaves it, so it is a ring, not just a tint. */
+.modal-card.refine-card .reason-options button.picked,
+.modal-card.refine-card .reason-options button.picked:hover{
+  border-color:var(--forest);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--forest)}
+
+.refine-foot{justify-content:flex-end;gap:8px;align-items:center}
+.refine-foot .refine-confirm{border:0;background:var(--forest);color:#fff;border-radius:9px;
+  padding:9px 17px;font:600 13px var(--text);cursor:pointer}
+.refine-foot .refine-confirm:hover:not(:disabled){background:var(--forest-2)}
+.refine-foot .refine-confirm:disabled{background:#e7eae6;color:#a3aca6;cursor:not-allowed}
+
+/* Published is a state the operator wants to see, so it keeps colour instead of
+   going grey. It stays non-clickable: there is no second publish to make. */
+#publish.published,#publish.published:disabled{display:inline-flex;align-items:center;gap:6px;
+  background:var(--accent-soft);color:var(--forest);box-shadow:inset 0 0 0 1px #bcd7c4;
+  opacity:1;cursor:default}
+#publish.published>i{font-size:15px;line-height:1}
+
+/* The 76px icon rail never worked once brand.css restyled the nav: its text-hiding
+   rule (.product-sidebar a) is outranked by .product-sidebar nav a, so between 600
+   and 900px the labels stayed at full size and spilled out of the rail while the main
+   column was clipped. There is no rail worth rescuing at that width, so the sidebar
+   leaves in one step and the builder gets the whole screen. */
+@media(max-width:900px){
+  .product-shell{grid-template-columns:minmax(0,1fr)}
+  .product-sidebar{display:none}
+}
+
+/* Between 901 and 1100 the sidebar is still there, so the builder only has about
+   670px to work in — under the 680px its two columns need. The builder's own collapse
+   is keyed to the viewport, which doesn't know the sidebar is eating 230px of it, so
+   the preview column overflowed the page. Stack them for this band. */
+@media(min-width:901px) and (max-width:1100px){
+  body.v-unified .definition-layout.with-preview,
+  .definition-layout.with-preview{grid-template-columns:minmax(0,1fr)}
+  body.v-unified .live-preview,.live-preview{position:static}
+}

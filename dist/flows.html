@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Netic Smart Folders Key Flows - Pannisy Zhao</title>
+<style>
+:root{
+  --paper:#fffefb; --canvas:#faf8f4; --ink:#082513; --muted:#5e6b62;
+  --line:#e3e7e1; --forest:#1f7040; --accent-soft:#e7f1e9;
+  --display:Georgia,"Times New Roman",serif;
+  --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);
+  font:15px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+.sheet{max-width:820px;margin:0 auto;padding:52px 56px 64px;background:var(--paper)}
+
+h1{font-family:var(--text);font-weight:700;font-size:26px;line-height:1.2;
+  letter-spacing:-.02em;margin:0 0 28px}
+
+/* flow map: two flows, because the second one is a loop back into the first
+   rather than a sixth step tacked onto the end */
+.maps{margin:0 0 40px;break-inside:avoid;page-break-inside:avoid}
+.maplabel{display:block;font-size:12px;font-weight:500;color:#8a948c;margin:0 0 8px}
+.map{display:flex;align-items:stretch;gap:6px;margin:0 0 20px}
+.map:last-child{margin-bottom:0}
+.map b{flex:1 1 0;min-width:0;background:var(--canvas);border:1px solid var(--line);
+  border-radius:9px;padding:12px 9px;font:500 12.5px/1.3 var(--text);
+  display:grid;place-items:center;text-align:center}
+.map b.live{background:var(--accent-soft);border-color:#c6dfcd;color:var(--forest)}
+.map b.back{background:#fff;border-style:dashed;color:var(--muted)}
+.map i{align-self:center;font-style:normal;color:#9aa89f;font-size:13px}
+.map i.loop{font-size:16px;line-height:1}
+
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
+  margin:34px 0 14px}
+
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:15px;
+  margin-bottom:28px;break-inside:avoid;page-break-inside:avoid}
+.num{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);
+  color:var(--forest);display:grid;place-items:center;font:600 12.5px var(--text);line-height:1}
+.step h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em;margin:2px 0 6px}
+.step p{margin:0 0 18px;font-size:14px;line-height:1.5;color:#3f4a43;max-width:64ch}
+.step img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+.step img+img{margin-top:18px}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  .sheet{max-width:none;margin:0;padding:0;background:#fff}
+  h2{page-break-after:avoid}
+  /* Chrome breaks grid items even when the grid says avoid, which splits a step's
+     heading from its screenshot. Say it on the child and on the image too. */
+  .step>div,.step img{break-inside:avoid;page-break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<h1>Netic Smart Folders Key Flows - Pannisy Zhao</h1>
+
+<div class="maps">
+  <span class="maplabel">Creating a folder</span>
+  <div class="map">
+    <b>Choose a starting point</b><i>→</i>
+    <b>Define and preview</b><i>→</i>
+    <b>Publish</b><i>→</i>
+    <b class="live">Live folder</b>
+  </div>
+  <span class="maplabel">Fixing one that isn’t working</span>
+  <div class="map">
+    <b class="live">Live folder</b><i>→</i>
+    <b>Correct a match</b><i>→</i>
+    <b>Review the impact</b><i class="loop">↺</i>
+    <b class="back">Back to defining and previewing</b>
+  </div>
+</div>
+
+<h2>Creating a folder</h2>
+
+<div class="step">
+  <div class="num">1</div>
+  <div>
+    <h3>Choose a starting point</h3>
+    <p>Three folders Netic suggests from gaps in this account, or build your own. No choice
+    between describing it and using conditions, because a folder can do both.</p>
+    <img src="flow-shots/1-choose.jpg" alt="Create a smart folder screen with three suggested folders and a build your own option">
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">2</div>
+  <div>
+    <h3>Define the folder and watch the preview update</h3>
+    <p>The preview sits next to the description and updates as the description changes, each row
+    saying what caught it. Amber labels are the ones Netic is least sure about. A phrase Netic
+    already understands, like a customer detail, becomes an editable filter row instead of staying
+    buried in the sentence. The same correction is available on any preview row, so a wrong
+    match gets fixed before publish, not after.</p>
+    <img src="flow-shots/3-describing.jpg" alt="The builder with a description and the matching conversations beside it, some labelled Needs review">
+    <img src="flow-shots/3b-derived-filter.jpg" alt="A Customer status is New filter row added under the description with an undo link">
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">3</div>
+  <div>
+    <h3>Publish</h3>
+    <p>The folder lands in the sidebar with a live count. Every row still shows why it matched.</p>
+    <img src="flow-shots/5-published.jpg" alt="The published folder with nine conversations, each showing why it matched">
+  </div>
+</div>
+
+<h2>Fixing one that isn’t working</h2>
+
+<div class="step">
+  <div class="num">4</div>
+  <div>
+    <h3>Correct an incorrect match</h3>
+    <p>Netic names the signal that put the conversation there and asks which reading is off. Each
+    option shows what it costs: 1 conversation, 5, or 1. Selecting an option previews its impact;
+    Remove applies the change.</p>
+    <img src="flow-shots/4-correction.jpg" alt="The correction dialog with three options, each showing how many conversations it affects">
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">5</div>
+  <div>
+    <h3>Review the impact or reopen the editor</h3>
+    <p>The count moves in the header and the sidebar, and undo says what actually came back.
+    Bigger changes reopen the builder with every correction already applied, so a correction and
+    a hand edit are the same act.</p>
+    <img src="flow-shots/6-corrected-live.jpg" alt="The live folder after a correction, with a confirmation offering undo and a lower count">
+    <img src="flow-shots/7-edit-folder.jpg" alt="The builder reopened from the live folder with the button reading Publish edits">
+  </div>
+</div>
+
+</div>
+</body>
+</html>

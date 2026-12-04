@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Netic Smart Folders</title>
+<style>
+:root{
+  --paper:#fffefb; --canvas:#faf8f4; --ink:#082513; --muted:#5e6b62;
+  --line:#e3e7e1; --forest:#1f7040; --accent-soft:#e7f1e9;
+  --display:Georgia,"Times New Roman",serif;
+  --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);
+  font:15px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+.sheet{max-width:820px;margin:0 auto;padding:52px 56px 64px;background:var(--paper)}
+
+h1{font-family:var(--text);font-weight:700;font-size:26px;line-height:1.2;
+  letter-spacing:-.02em;margin:0 0 28px}
+
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
+  margin:34px 0 14px}
+h2:first-of-type{margin-top:0}
+
+p{margin:0 0 12px;font-size:14px;line-height:1.55;color:#3f4a43;max-width:68ch}
+p:last-child{margin-bottom:0}
+
+/* a decision: number, title, then the three beats of the argument */
+.dec{display:grid;grid-template-columns:28px minmax(0,1fr);gap:15px;
+  margin-bottom:26px;break-inside:avoid;page-break-inside:avoid}
+.num{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);
+  color:var(--forest);display:grid;place-items:center;font:600 12.5px var(--text);line-height:1}
+.dec h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em;margin:2px 0 10px}
+
+.lab{display:block;font-size:12.5px;font-weight:600;color:#78837b;margin:0 0 5px}
+.dec .lab+p,.dec .lab+ul{margin-top:0}
+.dec>div>*+.lab{margin-top:18px}
+.dec p{margin-bottom:10px}
+.dec ul{margin-bottom:0}
+
+ul{margin:0 0 12px;padding-left:17px}
+li{font-size:14px;line-height:1.5;color:#3f4a43;margin-bottom:3px}
+li:last-child{margin-bottom:0}
+
+section{break-inside:avoid;page-break-inside:avoid}
+
+@media print{
+  @page{size:A4;margin:16mm}
+  body{background:#fff}
+  .sheet{max-width:none;margin:0;padding:0;background:#fff}
+  h2{page-break-after:avoid;break-after:avoid}
+  .dec>div{break-inside:avoid;page-break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<h1>Netic Smart Folders</h1>
+
+<h2>Approach</h2>
+<section>
+<p>The main challenge I focused on was helping someone express what belongs in a folder without requiring them to understand classifiers or write a perfect AI prompt.</p>
+<p>My solution combines natural-language descriptions, editable rules, and examples from past conversations. The goal is to let users begin with whatever they know, see how Netic interprets it, and correct that interpretation before and after publishing.</p>
+</section>
+
+<h2>Key design decisions</h2>
+
+<div class="dec">
+  <div class="num">1</div>
+  <div>
+    <h3>Start with useful suggestions instead of a blank state</h3>
+    <span class="lab">Options I considered</span>
+    <ul>
+      <li>A blank prompt asking the user to describe a folder</li>
+      <li>A library of generic folder templates</li>
+      <li>Suggestions informed by the business&rsquo;s existing folders and conversation history</li>
+    </ul>
+    <span class="lab">What I chose</span>
+    <p>The first screen offers a small set of suggested folders alongside the option to build a custom folder.</p>
+    <span class="lab">Why</span>
+    <p>Jessica confirmed that customers often have some idea of the folders they want and that Netic already recommends common folders such as Hot Leads and Cancellations. Suggestions give users a faster starting point without preventing them from defining something specific.</p>
+    <p>I treated account-specific suggestions as a product hypothesis. In a real implementation, I would validate how reliably Netic could identify useful gaps without suggesting folders the customer already has.</p>
+  </div>
+</div>
+
+<div class="dec">
+  <div class="num">2</div>
+  <div>
+    <h3>Combine natural language with editable rules</h3>
+    <span class="lab">Options I considered</span>
+    <ul>
+      <li>A traditional filter builder</li>
+      <li>A conversational chatbot</li>
+      <li>A description that generates structured, editable rules</li>
+    </ul>
+    <span class="lab">What I chose</span>
+    <p>Users can describe the folder in their own words, add exact rules themselves, or combine both. When Netic recognizes structured information in the description, such as &ldquo;new customers,&rdquo; it turns that information into an editable rule.</p>
+    <span class="lab">Why</span>
+    <p>A filter builder is precise, but it asks users to translate a business goal into system logic. A chatbot makes it easier to express the goal, but it can hide how the folder is actually being classified.</p>
+    <p>The combined approach lets the user start naturally while keeping Netic&rsquo;s interpretation visible and controllable. The description and rules remain connected, rather than becoming two separate definitions of the folder.</p>
+  </div>
+</div>
+
+<div class="dec">
+  <div class="num">3</div>
+  <div>
+    <h3>Put the preview beside the definition</h3>
+    <span class="lab">Options I considered</span>
+    <ul>
+      <li>A separate testing step after configuration</li>
+      <li>A short list of example matches</li>
+      <li>A continuously updating preview beside the folder rules</li>
+    </ul>
+    <span class="lab">What I chose</span>
+    <p>Past conversations appear next to the folder definition and update as the description or rules change.</p>
+    <span class="lab">Why</span>
+    <p>Users may be better at recognizing whether a real conversation belongs than articulating a complete rule upfront. Keeping the preview beside the rules makes that feedback immediate: users can change the definition and see which conversations move in or out.</p>
+    <p>It also makes testing part of creating the folder rather than an optional step users might skip.</p>
+  </div>
+</div>
+
+<div class="dec">
+  <div class="num">4</div>
+  <div>
+    <h3>Show uncertainty selectively</h3>
+    <span class="lab">Options I considered</span>
+    <ul>
+      <li>Displaying a classification label on every conversation</li>
+      <li>Showing confidence scores</li>
+      <li>Calling attention only to conversations Netic is less certain about</li>
+    </ul>
+    <span class="lab">What I chose</span>
+    <p>Most conversations appear without an additional status. A &ldquo;Needs review&rdquo; label appears only on ambiguous matches.</p>
+    <span class="lab">Why</span>
+    <p>Labels on every row added noise without helping the user make a decision. Raw confidence scores would also imply more precision than the system may be able to support.</p>
+    <p>Highlighting only uncertain matches gives the user a focused review queue while keeping the rest of the preview easy to scan.</p>
+  </div>
+</div>
+
+<div class="dec">
+  <div class="num">5</div>
+  <div>
+    <h3>Separate one-off exceptions from changes to the folder</h3>
+    <span class="lab">Options I considered</span>
+    <ul>
+      <li>Automatically retraining the folder whenever a conversation is removed</li>
+      <li>Treating every removal as an isolated exception</li>
+      <li>Asking whether the mistake is specific to one conversation or represents a broader pattern</li>
+    </ul>
+    <span class="lab">What I chose</span>
+    <p>When a user removes a conversation, Netic explains why it was included and offers changes with different levels of impact. The user can exclude only that conversation or make the folder&rsquo;s rules more specific. Larger changes return to the same editor and preview used during setup.</p>
+    <span class="lab">Why</span>
+    <p>Jessica identified over-flagging as a common problem and said it is usually resolved by making the classifier or prompt more specific. However, not every incorrect conversation should change the behavior of the entire folder.</p>
+    <p>Showing the impact before applying a correction gives the user control over whether Netic is learning a general preference or handling a one-time exception. Reusing the original editor also avoids creating a separate system for maintaining published folders.</p>
+  </div>
+</div>
+
+<h2>Scope and assumptions</h2>
+<section>
+<p>The prototype uses synthetic HVAC conversations and simulated classification behavior. I focused on demonstrating the interaction model rather than building a production classifier or a complete inbox.</p>
+<p>The customer-specific suggestions, uncertainty detection, and ability to translate descriptions into structured rules are product hypotheses that would need technical validation and customer testing.</p>
+</section>
+
+<h2>Time spent</h2>
+<section>
+<p>I spent approximately 12 hours across research, interaction design, prototyping, iteration, and final polish.</p>
+<p>I spent most of that time on the folder builder, live preview, and correction flow. I intentionally spent less time on the surrounding inbox and production AI infrastructure because the core design question was how a nontechnical user defines and improves a classifier.</p>
+</section>
+
+<h2>With more time</h2>
+<section>
+<p>I would test the experience with office managers and administrators to learn:</p>
+<ul>
+  <li>Whether the suggested folders feel useful and appropriately personalized</li>
+  <li>Whether users understand the relationship between the description and generated rules</li>
+  <li>Whether the preview provides enough evidence to publish confidently</li>
+  <li>Whether &ldquo;Needs review&rdquo; helps users focus without reducing trust</li>
+  <li>Whether users understand the difference between excluding one conversation and changing future classifications</li>
+</ul>
+<p>I would use those findings to refine the language, determine when Netic should ask for clarification, and define the technical requirements for generating and updating folder rules.</p>
+</section>
+
+</div>
+</body>
+</html>

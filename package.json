@@ -1,0 +1,6 @@
+{
+  "name": "netic-smart-folders-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node server.mjs" }
+}
