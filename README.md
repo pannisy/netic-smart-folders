@@ -11,9 +11,9 @@ No installation or API keys are required. The prototype is static HTML, CSS, and
 
 ## Live prototype
 
-https://claude.ai/artifact/KWSSBnJfaeNHZnjLpNTc5g — the same build as `dist/`, hosted. The icon
-font is bundled into `dist/phosphor.css` as a data URI rather than loaded from a CDN, because the
-host blocks third-party stylesheets and every icon would otherwise disappear silently.
+https://pannisy.github.io/netic-smart-folders/ — the same build as `dist/`, deployed from this
+repository by `.github/workflows/pages.yml`. The icon font is bundled into `dist/phosphor.css` as
+a data URI rather than loaded from a CDN, so the hosted build has no third-party dependency.
 
 ## Submission documents
 
