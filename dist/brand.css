@@ -470,12 +470,37 @@ body.v-unified .preview-footer{display:none}
   .product-sidebar{display:none}
 }
 
-/* Between 901 and 1100 the sidebar is still there, so the builder only has about
-   670px to work in — under the 680px its two columns need. The builder's own collapse
-   is keyed to the viewport, which doesn't know the sidebar is eating 230px of it, so
-   the preview column overflowed the page. Stack them for this band. */
-@media(min-width:901px) and (max-width:1100px){
+/* The builder's shape was decided by four breakpoints across three files that
+   disagreed: stacked under 760, side by side from 761 to 900 with the editor
+   squeezed to 320px, stacked again to 1100, side by side above. One rule now
+   decides it — side by side only where both columns can actually be read.
+
+   The collapse also has to undo contain:size. That property tells the browser to
+   size the preview without looking at its contents, which works beside the editor
+   because the grid row supplies the height. Stacked there is no sibling to supply
+   it, so the preview collapsed to its own 2px of border and took the match list
+   and the publish button with it: at those widths the folder could not be
+   reviewed or published at all. */
+@media(max-width:1100px){
   body.v-unified .definition-layout.with-preview,
   .definition-layout.with-preview{grid-template-columns:minmax(0,1fr)}
   body.v-unified .live-preview,.live-preview{position:static}
+  body.v-unified .live-preview{contain:none;height:auto;align-self:start}
+  body.v-unified #previewList{max-height:min(68vh,560px)}
+}
+
+/* The correction dialog is as tall as the conversation it quotes plus one option
+   per signal, so on a short screen it ran past both edges and Remove sat below the
+   fold with nothing to scroll: the folder could be opened but not corrected. The
+   card scrolls inside itself and the footer stays put, so the decision is always
+   on screen. */
+.conversation-modal{place-items:start center;overflow-y:auto;overscroll-behavior:contain}
+.modal-card{max-height:calc(100dvh - 40px);overflow-y:auto;margin:auto 0}
+.modal-card.refine-card .refine-foot{position:sticky;bottom:-22px;margin-bottom:-22px;
+  padding-bottom:22px;background:#fff}
+@media(max-width:420px){
+  .conversation-modal{padding:12px}
+  .modal-card{max-height:calc(100dvh - 24px);padding:18px}
+  .modal-card.refine-card .refine-foot{bottom:-18px;margin-bottom:-18px;padding-bottom:18px}
+  .modal-card.refine-card h2{margin-right:28px;font-size:16px}
 }
