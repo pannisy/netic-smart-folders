@@ -43,6 +43,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
 .step p{margin:0 0 18px;font-size:14px;line-height:1.5;color:#3f4a43;max-width:64ch}
 .step img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
 .step img+img{margin-top:18px}
+.step img.narrow{max-width:56%}
 
 @media print{
   @page{size:A4;margin:14mm}
@@ -100,7 +101,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
     buried in the sentence. The same correction is available on any preview row, so a wrong
     match gets fixed before publish, not after.</p>
     <img src="flow-shots/3-describing.jpg" alt="The builder with a description and the matching conversations beside it, some labelled Needs review">
-    <img src="flow-shots/3b-derived-filter.jpg" alt="A Customer status is New filter row added under the description with an undo link">
+    <img class="narrow" src="flow-shots/3b-derived-filter.jpg" alt="A Customer status is New filter row added under the description with an undo link">
   </div>
 </div>
 
@@ -119,10 +120,10 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
   <div class="num">4</div>
   <div>
     <h3>Correct an incorrect match</h3>
-    <p>Netic names the signal that put the conversation there and asks which reading is off. Each
-    option shows what it costs: 1 conversation, 5, or 1. Selecting an option previews its impact;
-    Remove applies the change.</p>
-    <img src="flow-shots/4-correction.jpg" alt="The correction dialog with three options, each showing how many conversations it affects">
+    <p>Netic names every signal that put the conversation there and asks which reading is off.
+    Each option carries its cost before you pick it: remove this one conversation, or drop the
+    signal and remove five. Selecting an option previews its impact; Remove applies the change.</p>
+    <img class="narrow" src="flow-shots/4-correction.jpg" alt="The correction dialog, grouped by signal, each option showing how many conversations it affects">
   </div>
 </div>
 

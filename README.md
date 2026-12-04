@@ -26,7 +26,8 @@ host blocks third-party stylesheets and every icon would otherwise disappear sil
 `dist/netic-smart-folders-key-flows.pdf` — five pages, A4, the whole arc from choosing a starting
 point to correcting a match. It is generated from `dist/flows.html`; to rebuild it after an edit,
 open `http://127.0.0.1:4173/flows.html` and use the browser's Print → Save as PDF with background
-graphics on. Screens live in `dist/flow-shots/`.
+graphics on. Screens live in `dist/flow-shots/` and are captured at 2x by driving the real UI: start the dev
+server, then `node tools-capture-flow-shots.mjs` (needs `npm i puppeteer-core` and Chrome).
 
 ## Main files
 
